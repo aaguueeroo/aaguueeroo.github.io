@@ -1,0 +1,519 @@
+/*
+ * The entrance is built to real size: --m is one metre on the closed door, in pixels, and the
+ * view's perspective is the visitor's distance from it. See scene.ts.
+ */
+
+/* One screen that does not scroll: the gesture itself moves the door. */
+.office {
+  position: fixed;
+  inset: 0;
+  font-family: "Golos Text", sans-serif;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+  background: #0e0a08;
+}
+
+.office__view {
+  --m: 1600px;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #0e0a08;
+  perspective-origin: 50% 50%;
+}
+
+.office__room,
+.office__glare,
+.office__scene,
+.office__vignette {
+  position: absolute;
+  inset: 0;
+}
+
+/* The office is far brighter than the corridor: it glares until the eyes adjust. */
+.office__glare {
+  background: radial-gradient(ellipse at 55% 45%, #fffaf1, #fff1dc 75%);
+  pointer-events: none;
+}
+
+.office__scene {
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.office__vignette {
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 55%, rgba(6, 3, 2, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* ---- The door: 1 m wide, seen from 0.45 m to its top at 2.70 m, the eye at 1.60 m. ---- */
+
+.office-door {
+  position: absolute;
+  left: calc(50% - 0.5 * var(--m));
+  top: calc(50% - 1.1 * var(--m));
+  width: var(--m);
+  height: calc(2.25 * var(--m));
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.office-door__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #24160e;
+}
+
+.office-door__face > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+.office-door__veneer {
+  inset: 0;
+  display: flex;
+}
+
+/* Each leaf is 25 cm of crown-cut walnut. Where two meet, a hairline joint. */
+.office-door__leaf {
+  flex: 1;
+  background: url("../../assets/images/office/veneer-leaf.webp") 0 0 / 100% 100% no-repeat;
+}
+
+.office-door__leaf--turned {
+  transform: scaleX(-1);
+}
+
+/* Pores and fibres, drawn finer than the leaves can be. */
+.office-door__pores {
+  inset: 0;
+  background: url("../../assets/images/office/veneer-pores.webp") 0 0 / calc(0.12 * var(--m)) calc(0.12 * var(--m));
+  mix-blend-mode: multiply;
+}
+
+/* Turned leaves reflect light the other way: one is lighter, its neighbour darker. */
+.office-door__leaves {
+  inset: 0;
+  mix-blend-mode: soft-light;
+}
+
+.office-door__leaves--a {
+  background: repeating-linear-gradient(90deg, rgba(255, 226, 190, 0.16) 0 25%, transparent 25% 50%);
+}
+
+.office-door__leaves--b {
+  background: repeating-linear-gradient(90deg, transparent 0 25%, rgba(255, 226, 190, 0.16) 25% 50%);
+}
+
+/* The corridor downlight: a warm pool high on the door, fading down and to the sides. */
+.office-door__pool {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 30% at 54% 33%, rgba(255, 196, 128, 0.3), rgba(255, 196, 128, 0) 100%),
+    linear-gradient(to bottom, rgba(8, 4, 2, 0) 46%, rgba(8, 4, 2, 0.5) 72%, rgba(8, 4, 2, 0.8) 100%),
+    linear-gradient(90deg, rgba(8, 4, 2, 0.4), rgba(8, 4, 2, 0) 30% 70%, rgba(8, 4, 2, 0.4));
+  mix-blend-mode: soft-light;
+}
+
+/* A soft reflection in the satin varnish, centred where the light is mirrored. */
+.office-door__sheen {
+  left: calc(-0.6 * var(--m));
+  top: calc(-0.85 * var(--m));
+  width: calc(1.2 * var(--m));
+  height: calc(1.7 * var(--m));
+  background: radial-gradient(closest-side, rgba(255, 220, 178, 0.42), rgba(255, 220, 178, 0.12) 50%, rgba(255, 220, 178, 0) 100%);
+  mix-blend-mode: screen;
+}
+
+.office-door__sheen--window {
+  background: radial-gradient(closest-side, rgba(226, 236, 255, 0.6), rgba(226, 236, 255, 0.22) 45%, rgba(226, 236, 255, 0) 100%);
+}
+
+.office-door__daylight {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(214, 226, 248, 0.5), rgba(255, 248, 236, 0.75));
+  mix-blend-mode: soft-light;
+}
+
+/* The far side of the door goes deeper into the room, further from the corridor light. */
+.office-door__falloff {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 3, 2, 0) 10%, rgba(6, 3, 2, 0.8) 100%);
+}
+
+.office-door__shade {
+  inset: 0;
+  background: #060302;
+}
+
+/* The slightly eased edge of the door catches the light. */
+.office-door__arris {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: max(1px, calc(0.0018 * var(--m)));
+  background: linear-gradient(to bottom, rgba(255, 222, 182, 0.4), rgba(255, 222, 182, 0.12));
+}
+
+/* ---- Satin bronze, shared by the plate and the pull. ---- */
+
+.office-door {
+  --bronze-light: #f1e3c0;
+  --bronze-mid: #b29873;
+  --bronze-dark: #5f4b31;
+}
+
+/* The pull's shadow on the wood and the round bases of its posts. */
+.office-door__pull-shadow {
+  left: calc(0.927 * var(--m));
+  top: calc(1.11 * var(--m));
+  width: calc(0.026 * var(--m));
+  height: calc(1.15 * var(--m));
+  border-radius: calc(0.013 * var(--m));
+  background: rgba(6, 3, 1, 0.55);
+  filter: blur(calc(0.012 * var(--m)));
+}
+
+.office-door__rose {
+  left: calc(0.924 * var(--m));
+  width: calc(0.032 * var(--m));
+  height: calc(0.032 * var(--m));
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 32%, var(--bronze-light), var(--bronze-mid) 45%, var(--bronze-dark) 100%);
+  box-shadow: 0 calc(0.004 * var(--m)) calc(0.006 * var(--m)) rgba(6, 3, 1, 0.6);
+}
+
+.office-door__rose--top {
+  top: calc(1.084 * var(--m));
+}
+
+.office-door__rose--bottom {
+  top: calc(2.034 * var(--m));
+}
+
+/* ---- The nameplate: 300 x 96 mm, centred at eye height. ---- */
+
+.office-plate {
+  left: calc(0.35 * var(--m));
+  top: calc(1.052 * var(--m));
+  width: calc(0.3 * var(--m));
+  height: calc(0.096 * var(--m));
+  box-sizing: border-box;
+  /* A polished bevel all round: the top catches the lamp, the bottom faces away from it. */
+  border: max(1px, calc(0.0017 * var(--m))) solid;
+  border-color: #f6e9c8 #b0956b #4f3d26 #cdb487;
+  /* It stands 8 mm off the door, so its shadow falls a little below it. */
+  box-shadow:
+    0 calc(0.003 * var(--m)) calc(0.003 * var(--m)) rgba(6, 3, 1, 0.55),
+    0 calc(0.013 * var(--m)) calc(0.016 * var(--m)) rgba(6, 3, 1, 0.55);
+}
+
+.office-plate__face {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Fine lengthwise brushing over the bronze, which reflects the room as soft upright bands. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='192'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='192' filter='url(%23b)' opacity='0.55'/%3E%3C/svg%3E")
+      0 0 / 100% 100%,
+    linear-gradient(
+      90deg,
+      #8a7253 0%,
+      #a88f69 12%,
+      #9c835d 26%,
+      #bba37c 44%,
+      #a58b64 60%,
+      #c2aa83 77%,
+      #9b8160 91%,
+      #8a7253 100%
+    );
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.35),
+    inset 0 -1px 1px rgba(40, 26, 12, 0.35);
+  font-family: "Cormorant Garamond", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Engraved, then filled with black lacquer: the lower edge of each cut catches the light. */
+  color: #15100a;
+  text-shadow: 0 max(0.6px, calc(0.0005 * var(--m))) 0 rgba(255, 240, 206, 0.5);
+}
+
+/* Brushed metal stretches a reflection along its grain into a soft upright streak. */
+.office-plate__glint {
+  top: 0;
+  bottom: 0;
+  left: calc(-0.035 * var(--m));
+  width: calc(0.07 * var(--m));
+  background: linear-gradient(90deg, rgba(255, 244, 218, 0), rgba(255, 244, 218, 0.7) 50%, rgba(255, 244, 218, 0));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.office-plate__face > .office-plate__glint {
+  position: absolute;
+}
+
+.office-plate__glint--window {
+  width: calc(0.1 * var(--m));
+  left: calc(-0.05 * var(--m));
+  background: linear-gradient(90deg, rgba(222, 234, 255, 0), rgba(222, 234, 255, 0.75) 50%, rgba(222, 234, 255, 0));
+}
+
+.office-plate__name {
+  position: relative;
+  margin: 0;
+  font-size: calc(0.0195 * var(--m));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  /* Balances the space after the last letter, so the name sits in the true middle. */
+  text-indent: 0.2em;
+}
+
+.office-plate__rule {
+  position: relative;
+  width: calc(0.034 * var(--m));
+  height: max(1px, calc(0.0006 * var(--m)));
+  margin: calc(0.0078 * var(--m)) 0 calc(0.0066 * var(--m));
+  background: #1d150d;
+  box-shadow: 0 max(0.6px, calc(0.0005 * var(--m))) 0 rgba(255, 240, 206, 0.45);
+}
+
+.office-plate__role {
+  position: relative;
+  margin: 0;
+  font-size: max(10.5px, calc(0.0076 * var(--m)));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.46em;
+  text-indent: 0.46em;
+  color: #241a10;
+}
+
+/* ---- The pull: a 25 mm bar, 1.15 m long, on two posts 65 mm off the door. ---- */
+
+.office-pull {
+  position: absolute;
+  left: calc(0.94 * var(--m));
+  top: var(--m);
+  width: 0;
+  height: calc(1.15 * var(--m));
+  transform: translateZ(calc(0.065 * var(--m)));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.office-pull__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-0.0125 * var(--m));
+  width: calc(0.025 * var(--m));
+  overflow: hidden;
+  border-radius: calc(0.0125 * var(--m));
+  /* A round bar lit from above and in front: a bright line of light just off its middle. */
+  background: linear-gradient(
+    90deg,
+    #3f311f 0%,
+    #7d6544 14%,
+    #c9b08a 32%,
+    var(--bronze-light) 41%,
+    #d2bb93 49%,
+    #9a8059 66%,
+    #6a5437 84%,
+    #3a2c1b 100%
+  );
+}
+
+.office-pull__shade {
+  position: absolute;
+  inset: 0;
+  background: #060302;
+}
+
+/* The posts run from the door to the bar, at right angles to the door. */
+.office-pull__post {
+  position: absolute;
+  left: 0;
+  width: calc(0.065 * var(--m));
+  height: calc(0.016 * var(--m));
+  transform-origin: 0 50%;
+  transform: translateZ(calc(-0.065 * var(--m))) rotateY(-90deg);
+  background: linear-gradient(to bottom, var(--bronze-light), var(--bronze-mid) 40%, #735c3d 72%, #3e301e);
+}
+
+.office-pull__post--top {
+  top: calc(0.092 * var(--m));
+}
+
+.office-pull__post--bottom {
+  top: calc(1.042 * var(--m));
+}
+
+/* ---- What the visitor reads and presses. ---- */
+
+.office__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(7%, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: #f2e8d8;
+}
+
+.office__cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.office__cue-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .office__cue-fine {
+    display: none;
+  }
+
+  .office__cue-touch {
+    display: inline;
+  }
+}
+
+/* A thin line drawing itself downwards, the way to scroll. */
+.office__cue::after {
+  content: "";
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, rgba(242, 232, 216, 0), rgba(242, 232, 216, 0.9));
+  transform-origin: top;
+  animation: office-cue 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes office-cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px) scaleY(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office__cue::after {
+    animation: none;
+  }
+}
+
+.office__enter,
+.office__back {
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: #f2e8d8;
+  border: 1px solid rgba(214, 190, 146, 0.5);
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.42);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.office__enter {
+  min-height: 48px;
+  padding: 0 30px;
+}
+
+.office__back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-decoration: none;
+}
+
+.office__enter:hover,
+.office__back:hover {
+  background: rgba(214, 190, 146, 0.18);
+  border-color: rgba(214, 190, 146, 0.9);
+}
+
+.office__enter:focus-visible,
+.office__back:focus-visible {
+  outline: 2px solid #f2e8d8;
+  outline-offset: 3px;
+}
+
+/* ---- The room, until it is drawn. ---- */
+
+.office-room {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #3d342c;
+  background: linear-gradient(#e9e2d8 0 68%, #c9bcab 68% 100%);
+}
+
+.office-room__title {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.office-room__areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-room__areas li {
+  width: clamp(140px, 24vw, 280px);
+  padding: 40px 0;
+  border: 3px dashed #9b8b77;
+  border-radius: 16px;
+  text-align: center;
+}
