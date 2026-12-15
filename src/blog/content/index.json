@@ -25,7 +25,13 @@
     "lastEditedTime": "2025-10-11T17:21:00.000Z",
     "coverImage": "/blog-images/flatto-learning-in-public-1-cover.png",
     "author": "Julia Agüero",
-    "contentPreview": "Copilot, Cursor, ChatGPT, Perplexity, Claude, Gemini, Windsurf… we keep hearing and reading these names everywhere. Everyone’s talking about vibe..."
+    "contentPreview": "Copilot, Cursor, ChatGPT, Perplexity, Claude, Gemini, Windsurf… we keep hearing and reading these names everywhere. Everyone’s talking about vibe...",
+    "coverImageSet": {
+      "src": "/blog-images/optimized/flatto-learning-in-public-1-cover-800.webp",
+      "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-cover-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-cover-800.webp 800w, /blog-images/optimized/flatto-learning-in-public-1-cover-1200.webp 1200w, /blog-images/optimized/flatto-learning-in-public-1-cover-1532.webp 1532w",
+      "width": 1532,
+      "height": 1024
+    }
   },
   {
     "id": "27ec1b93-843e-80a0-96a7-c735a7bd1ec6",
@@ -45,7 +51,13 @@
     "lastEditedTime": "2025-10-09T08:08:00.000Z",
     "coverImage": "/blog-images/a-new-orbit-flutter-tech-and-beyond-cover.jpg",
     "author": "Julia Agüero",
-    "contentPreview": "Thanks for stopping by! This blog is meant to be a space where I write down what I learn, share my experiences, and hopefully pass along something..."
+    "contentPreview": "Thanks for stopping by! This blog is meant to be a space where I write down what I learn, share my experiences, and hopefully pass along something...",
+    "coverImageSet": {
+      "src": "/blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-640.webp",
+      "srcSet": "/blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-480.webp 480w, /blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-640.webp 640w",
+      "width": 640,
+      "height": 640
+    }
   },
   {
     "id": "2b9c1b93-843e-8046-a1de-c60d0167b469",
@@ -70,6 +82,12 @@
     "lastEditedTime": "2025-12-02T20:41:00.000Z",
     "coverImage": "/blog-images/flutter-ios-flavors-xcode-setup-cover.png",
     "author": "Julia Agüero",
-    "contentPreview": "Is the setup of Flutter flavors for iOS a nightmare? Do you get lost in the Xcode schemes on your Flutter projects? Did you configure your..."
+    "contentPreview": "Is the setup of Flutter flavors for iOS a nightmare? Do you get lost in the Xcode schemes on your Flutter projects? Did you configure your...",
+    "coverImageSet": {
+      "src": "/blog-images/optimized/flutter-ios-flavors-xcode-setup-cover-800.webp",
+      "srcSet": "/blog-images/optimized/flutter-ios-flavors-xcode-setup-cover-480.webp 480w, /blog-images/optimized/flutter-ios-flavors-xcode-setup-cover-800.webp 800w, /blog-images/optimized/flutter-ios-flavors-xcode-setup-cover-1200.webp 1200w, /blog-images/optimized/flutter-ios-flavors-xcode-setup-cover-1536.webp 1536w",
+      "width": 1536,
+      "height": 1024
+    }
   }
 ]

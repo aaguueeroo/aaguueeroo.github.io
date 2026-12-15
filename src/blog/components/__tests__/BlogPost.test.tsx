@@ -59,6 +59,24 @@ describe("BlogPost body", () => {
     expect(screen.queryByText("Una libreta llena de ideas dentro de un cajón")).not.toBeInTheDocument();
   });
 
+  it("lets the browser download a light copy of an image, shown at the image's own width", () => {
+    const block = image("/blog-images/screenshot.png", [text("Xcode's schemes")]);
+    const responsive = {
+      src: "/blog-images/optimized/screenshot-800.webp",
+      srcSet: "/blog-images/optimized/screenshot-480.webp 480w, /blog-images/optimized/screenshot-800.webp 800w",
+      width: 800,
+      height: 400,
+    };
+    renderWithProviders(<BlogPost post={postWith([{ ...block, image: { ...block.image, responsive } }])} />);
+
+    const img = screen.getByAltText("Xcode's schemes");
+    expect(img).toHaveAttribute("src", responsive.src);
+    expect(img).toHaveAttribute("srcset", responsive.srcSet);
+    expect(img).toHaveAttribute("sizes", "(max-width: 800px) 100vw, 800px");
+    expect(img).toHaveAttribute("width", "800");
+    expect(img).toHaveAttribute("height", "400");
+  });
+
   it("gives an image without a caption an empty alt instead of a made-up one", () => {
     const { container } = renderWithProviders(
       <BlogPost post={postWith([image("/blog-images/no-caption.png")])} />,

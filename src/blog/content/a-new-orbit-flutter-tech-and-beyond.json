@@ -1333,5 +1333,11 @@
   "lastEditedTime": "2025-10-09T08:08:00.000Z",
   "lastUpdated": "2025-10-09T08:08:00.000Z",
   "coverImage": "/blog-images/a-new-orbit-flutter-tech-and-beyond-cover.jpg",
-  "author": "Julia Agüero"
+  "author": "Julia Agüero",
+  "coverImageSet": {
+    "src": "/blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-640.webp",
+    "srcSet": "/blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-480.webp 480w, /blog-images/optimized/a-new-orbit-flutter-tech-and-beyond-cover-640.webp 640w",
+    "width": 640,
+    "height": 640
+  }
 }

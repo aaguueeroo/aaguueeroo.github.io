@@ -28,9 +28,13 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { useNavigate } from 'react-router-dom';
 import postsIndex from '../content/index.json';
 import { BlogPost } from '../types';
+import { responsiveImageProps } from '../utils/responsiveImage';
 import { Typography as TypographyConstants } from '../../theme/constants';
 import authorImage from '../../assets/images/about-the-author.jpg';
 import { trackEvent, trackClickEvent } from '../../services/analytics';
+
+// The widest the post's column gets: its md container is 900 px, less 16 px of padding on each side.
+const POST_COLUMN_WIDTH = 868;
 
 interface BlogPostProps {
   post: BlogPost | null;
@@ -415,7 +419,7 @@ const BlogPostComponent: React.FC<BlogPostProps> = ({ post, loading, error }) =>
           }}
         >
           <img
-            src={post.coverImage}
+            {...responsiveImageProps(post.coverImage, post.coverImageSet, `(min-width: 900px) ${POST_COLUMN_WIDTH}px, 100vw`)}
             alt={post.title}
             style={{
               width: '100%',
@@ -764,10 +768,14 @@ const BlogPostComponent: React.FC<BlogPostProps> = ({ post, loading, error }) =>
                     // It isn't shown under the image. Without a caption, the image is treated as decorative.
                     const caption: { plain_text: string }[] = block.image?.caption || [];
                     const altText = caption.map((t) => t.plain_text).join('').trim();
+                    // An image is shown at its own width, or narrower to fit the post's column.
+                    const responsive = block.image?.responsive;
+                    const shownWidth = Math.min(responsive?.width ?? POST_COLUMN_WIDTH, POST_COLUMN_WIDTH);
+                    const sizes = `(max-width: ${shownWidth}px) 100vw, ${shownWidth}px`;
                     return (
                       <Box key={key} sx={{ my: 3, display: 'flex', justifyContent: 'center' }}>
                         <img
-                          src={src}
+                          {...responsiveImageProps(src, responsive, sizes)}
                           alt={altText}
                           loading="lazy"
                           decoding="async"
@@ -1343,7 +1351,9 @@ const BlogPostComponent: React.FC<BlogPostProps> = ({ post, loading, error }) =>
                     {rp.coverImage && (
                       <CardMedia
                         component="img"
-                        image={rp.coverImage}
+                        {...responsiveImageProps(rp.coverImage, rp.coverImageSet, '400px')}
+                        loading="lazy"
+                        decoding="async"
                         alt={rp.title}
                         sx={{ height: 200, objectFit: 'cover', borderRadius: 0.12 }}
                       />

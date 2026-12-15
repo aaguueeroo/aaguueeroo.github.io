@@ -27,7 +27,10 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import { useNavigate } from 'react-router-dom';
 import { BlogPostSummary } from '../types';
 import { MaxWidths, Typography as TypographyConstants } from '../../theme/constants';
-import blogHeaderImage from '../../assets/images/blog-header.png';
+import { responsiveImageProps } from '../utils/responsiveImage';
+import blogHeader768 from '../../assets/images/blog-header-768.webp';
+import blogHeader1152 from '../../assets/images/blog-header-1152.webp';
+import blogHeader1536 from '../../assets/images/blog-header-1536.webp';
 import authorImage from '../../assets/images/about-the-author.jpg';
 
 interface BlogListingProps {
@@ -629,7 +632,9 @@ const BlogListing: React.FC<BlogListingProps> = ({ posts, loading, error }) => {
       {/* Full-Width Hero Section */}
       <Box
         component="img"
-        src={blogHeaderImage}
+        src={blogHeader1536}
+        srcSet={`${blogHeader768} 768w, ${blogHeader1152} 1152w, ${blogHeader1536} 1536w`}
+        sizes="100vw"
         alt="La Órbita de Dimorpho"
         sx={{
           width: '100%',
@@ -848,7 +853,7 @@ const BlogListing: React.FC<BlogListingProps> = ({ posts, loading, error }) => {
             </Box>
           ) : (
             <Grid container spacing={3}>
-              {filteredPosts.map((post) => (
+              {filteredPosts.map((post, index) => (
               <Grid item xs={12} key={post.id}>
                 <Card
                   sx={{
@@ -880,8 +885,10 @@ const BlogListing: React.FC<BlogListingProps> = ({ posts, loading, error }) => {
                     >
                       <CardMedia
                         component="img"
-                        height="100%"
-                        image={post.coverImage}
+                        {...responsiveImageProps(post.coverImage, post.coverImageSet, '(min-width: 900px) 300px, 100vw')}
+                        // The first card is in view when the page opens: the others load as they come near.
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         alt={post.title}
                         sx={{
                           objectFit: 'cover',

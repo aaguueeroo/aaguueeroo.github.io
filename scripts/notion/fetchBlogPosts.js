@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import https from 'https';
 import http from 'http';
+import { addResponsiveImages } from '../blogImages.js';
 
 // Load environment variables from .env file
 dotenv.config();
@@ -612,9 +613,10 @@ async function savePostsToFiles(posts) {
     readTime: post.readTime,
     createdTime: post.createdTime,
     lastEditedTime: post.lastEditedTime,
-      coverImage: post.coverImage,
-      author: post.author,
-      contentPreview: extractContentPreview(post.content),
+    coverImage: post.coverImage,
+    coverImageSet: post.coverImageSet,
+    author: post.author,
+    contentPreview: extractContentPreview(post.content),
   }));
   
   fs.writeFileSync(indexFile, JSON.stringify(postsIndex, null, 2));
@@ -628,7 +630,12 @@ async function main() {
   try {
     console.log('🚀 Starting Notion blog posts fetch...');
     
-    const posts = await fetchAllPosts();
+    const fetchedPosts = await fetchAllPosts();
+    // The images come from Notion at full size: the website shows light copies of them.
+    const posts = [];
+    for (const post of fetchedPosts) {
+      posts.push(await addResponsiveImages(post));
+    }
     await savePostsToFiles(posts);
     
     console.log('✅ Blog posts fetch completed successfully!');
