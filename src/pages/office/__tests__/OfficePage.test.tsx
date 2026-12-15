@@ -6,11 +6,12 @@ import OfficePage from "../OfficePage";
 afterEach(cleanup);
 
 describe("OfficePage", () => {
-  it("shows the name plaque, a way in and a way back", () => {
+  it("shows the name plaque, the ways in and a way back", () => {
     renderWithProviders(<OfficePage />);
     expect(screen.getByRole("heading", { level: 1, name: "Hulia Agüero" })).toBeInTheDocument();
     expect(screen.getByText("Tireless Builder")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Enter the office" })).toBeInTheDocument();
+    expect(screen.getByText("Scroll or knock to open")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to the portfolio" })).toHaveAttribute("href", "/");
   });
 });

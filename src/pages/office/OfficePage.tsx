@@ -7,6 +7,7 @@ import { RoomPlaceholder } from "./components/RoomPlaceholder";
 import { sceneGeometry } from "./scene";
 import { useDoorFrame } from "./useDoorFrame";
 import { useDoorGesture } from "./useDoorGesture";
+import { useKnocking } from "./useKnocking";
 import "./office.css";
 
 /** The plate's typeface, cut down to the letters it uses. */
@@ -44,6 +45,7 @@ const OfficePage = () => {
   const geometry = useMemo(() => sceneGeometry(width, height), [width, height]);
   const { progress, open } = useDoorGesture(surfaceRef, reducedMotion);
   const frame = useDoorFrame(progress, geometry, reducedMotion);
+  const rattle = useKnocking(surfaceRef, progress, open, reducedMotion);
 
   const viewStyle = {
     "--m": `${geometry.metre}px`,
@@ -65,13 +67,13 @@ const OfficePage = () => {
           </motion.div>
           <motion.div className="office__glare" style={{ opacity: frame.roomGlare }} />
           <motion.div className="office__scene" style={{ z: frame.stepIn }}>
-            <Door frame={frame} />
+            <Door frame={frame} rattle={rattle} />
           </motion.div>
           <motion.div className="office__vignette" style={{ opacity: frame.vignette }} />
           <motion.div className="office__hint" style={{ opacity: frame.hintOpacity, visibility: frame.hintVisibility }}>
             <span className="office__cue">
-              <span className="office__cue-fine">Scroll to open</span>
-              <span className="office__cue-touch">Swipe up to open</span>
+              <span className="office__cue-fine">Scroll or knock to open</span>
+              <span className="office__cue-touch">Swipe up or knock to open</span>
             </span>
             <button type="button" className="office__enter" onClick={open}>
               Enter the office

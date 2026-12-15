@@ -11,6 +11,7 @@
   overscroll-behavior: none;
   touch-action: pinch-zoom;
   background: #0e0a08;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .office__view {
@@ -56,13 +57,18 @@
   height: calc(2.25 * var(--m));
   transform-origin: 0 50%;
   transform-style: preserve-3d;
+  /* Knocking three times on the plate must not select the name. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+/* The wood takes the visitor's knocks. */
 .office-door__face {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #24160e;
+  pointer-events: auto;
 }
 
 .office-door__face > * {
@@ -194,7 +200,9 @@
 
 /* ---- The nameplate: 300 x 96 mm, centred at eye height. ---- */
 
+/* So does the plate, which sounds of bronze. */
 .office-plate {
+  pointer-events: auto;
   left: calc(0.35 * var(--m));
   top: calc(1.052 * var(--m));
   width: calc(0.3 * var(--m));
@@ -368,6 +376,8 @@
   align-items: center;
   gap: 20px;
   color: #f2e8d8;
+  /* Knocks land on the door through the words; only the button takes clicks. */
+  pointer-events: none;
 }
 
 .office__cue {
@@ -448,6 +458,7 @@
 }
 
 .office__enter {
+  pointer-events: auto;
   min-height: 48px;
   padding: 0 30px;
 }
