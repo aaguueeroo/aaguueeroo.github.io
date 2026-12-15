@@ -3904,6 +3904,12 @@
         "file": {
           "url": "/blog-images/flatto-learning-in-public-1-image-287c1b93-843e-80f8-82fb-c021c7c1be8e.png",
           "expiry_time": "2025-12-02T21:41:32.832Z"
+        },
+        "responsive": {
+          "src": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80f8-82fb-c021c7c1be8e-800.webp",
+          "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80f8-82fb-c021c7c1be8e-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80f8-82fb-c021c7c1be8e-800.webp 800w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80f8-82fb-c021c7c1be8e-1332.webp 1332w",
+          "width": 1332,
+          "height": 730
         }
       }
     },
@@ -4080,6 +4086,12 @@
         "file": {
           "url": "/blog-images/flatto-learning-in-public-1-image-287c1b93-843e-80ff-956e-ef5d69f4f43f.png",
           "expiry_time": "2025-12-02T21:41:32.832Z"
+        },
+        "responsive": {
+          "src": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80ff-956e-ef5d69f4f43f-872.webp",
+          "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80ff-956e-ef5d69f4f43f-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80ff-956e-ef5d69f4f43f-872.webp 872w",
+          "width": 872,
+          "height": 730
         }
       }
     },
@@ -4188,6 +4200,12 @@
         "file": {
           "url": "/blog-images/flatto-learning-in-public-1-image-287c1b93-843e-80dd-9172-e7807c4cab96.png",
           "expiry_time": "2025-12-02T21:41:32.854Z"
+        },
+        "responsive": {
+          "src": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80dd-9172-e7807c4cab96-872.webp",
+          "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80dd-9172-e7807c4cab96-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80dd-9172-e7807c4cab96-872.webp 872w",
+          "width": 872,
+          "height": 730
         }
       }
     },
@@ -4364,6 +4382,12 @@
         "file": {
           "url": "/blog-images/flatto-learning-in-public-1-image-287c1b93-843e-80aa-bf5a-e5356d6c701b.png",
           "expiry_time": "2025-12-02T21:41:32.829Z"
+        },
+        "responsive": {
+          "src": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80aa-bf5a-e5356d6c701b-800.webp",
+          "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80aa-bf5a-e5356d6c701b-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80aa-bf5a-e5356d6c701b-800.webp 800w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-80aa-bf5a-e5356d6c701b-1332.webp 1332w",
+          "width": 1332,
+          "height": 730
         }
       }
     },
@@ -4779,6 +4803,12 @@
         "file": {
           "url": "/blog-images/flatto-learning-in-public-1-image-287c1b93-843e-804c-ace3-dc1415715b2c.png",
           "expiry_time": "2025-12-02T21:41:32.856Z"
+        },
+        "responsive": {
+          "src": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-804c-ace3-dc1415715b2c-800.webp",
+          "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-804c-ace3-dc1415715b2c-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-804c-ace3-dc1415715b2c-800.webp 800w, /blog-images/optimized/flatto-learning-in-public-1-image-287c1b93-843e-804c-ace3-dc1415715b2c-1056.webp 1056w",
+          "width": 1056,
+          "height": 1440
         }
       }
     },
@@ -5721,5 +5751,11 @@
   "lastEditedTime": "2025-10-11T17:21:00.000Z",
   "lastUpdated": "2025-10-11T17:21:00.000Z",
   "coverImage": "/blog-images/flatto-learning-in-public-1-cover.png",
-  "author": "Julia Agüero"
+  "author": "Julia Agüero",
+  "coverImageSet": {
+    "src": "/blog-images/optimized/flatto-learning-in-public-1-cover-800.webp",
+    "srcSet": "/blog-images/optimized/flatto-learning-in-public-1-cover-480.webp 480w, /blog-images/optimized/flatto-learning-in-public-1-cover-800.webp 800w, /blog-images/optimized/flatto-learning-in-public-1-cover-1200.webp 1200w, /blog-images/optimized/flatto-learning-in-public-1-cover-1532.webp 1532w",
+    "width": 1532,
+    "height": 1024
+  }
 }
