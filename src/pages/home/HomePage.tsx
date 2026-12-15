@@ -6,6 +6,7 @@ import { LetsGetInTouchSection } from "./components/LetsGetInTouchSection";
 import { HomeSection } from "./components/HomeSection";
 import Navbar from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
+import { officeScene } from "../../components/footerScenes";
 import { SEO } from "../../components/SEO";
 import TestimonialsCarousel from "../../components/TestimonialsCarousel";
 import { testimonials } from "../../data/testimonials";
@@ -62,7 +63,7 @@ const HomePage = () => {
             <TestimonialsCarousel testimonials={testimonials} />
           </HomeSection>
           <LetsGetInTouchSection />
-          <Footer />
+          <Footer scene={officeScene} />
         </Box>
       </Box>
     </>

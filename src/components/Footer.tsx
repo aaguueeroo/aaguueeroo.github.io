@@ -13,7 +13,47 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { useNavigate } from "react-router-dom";
 import { MaxWidths } from "../theme/constants";
 
-const useStyles = (theme: Theme) => ({
+/**
+ * A picture that sits on top of the footer, like a room the links stand in. It ends in a flat
+ * strip of `floor`, and the footer carries on below in that colour, so the footer grows downward
+ * with its links while the picture keeps its height.
+ */
+export interface FooterScene {
+  small: string;
+  large: string;
+  /** Width and height of `large`. */
+  width: number;
+  height: number;
+  /** The flat colour at the picture's bottom edge. */
+  floor: string;
+}
+
+const useStyles = (theme: Theme, scene?: FooterScene) => {
+  // The pink of the theme is too faint on a floor; its darkest brown reads well on one.
+  const hover = scene ? "primary.700" : theme.palette.primary.main;
+  // Under a scene, phones and tablets centre the links below the picture.
+  const align = scene ? { xs: "center", md: "flex-start" } : "flex-start";
+  return {
+  scene: {
+    alignSelf: "stretch",
+    display: "flex",
+    flexDirection: "column",
+  },
+  picture: {
+    height: scene ? `clamp(160px, ${(100 * scene.height) / scene.width}vw, 560px)` : 0,
+    // Hides any sub-pixel gap between the picture and the floor below it.
+    background: scene
+      ? `linear-gradient(to bottom, transparent calc(100% - 8px), ${scene.floor} calc(100% - 8px))`
+      : undefined,
+    "& img": {
+      display: "block",
+      width: "100%",
+      height: "100%",
+      // Phones cut off the sides and keep the middle.
+      objectFit: "cover",
+      objectPosition: "50% 100%",
+    },
+  },
   footer: {
     display: "flex",
     flexDirection: "row",
@@ -29,7 +69,7 @@ const useStyles = (theme: Theme) => ({
       sm: "32px",
       md: "48px"
     },
-    backgroundColor: theme.palette.grey[200], // This should match your #DEE2E6
+    backgroundColor: scene ? scene.floor : theme.palette.grey[200], // This should match your #DEE2E6
     alignSelf: "stretch",
   },
   footerContent: {
@@ -43,6 +83,7 @@ const useStyles = (theme: Theme) => ({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: align,
     gap: "32px",
     width: "100%",
   },
@@ -65,7 +106,7 @@ const useStyles = (theme: Theme) => ({
     color: theme.palette.secondary.main,
     transition: "all 0.3s ease-in-out",
     "&:hover": {
-      color: theme.palette.primary.main,
+      color: hover,
       transform: "scale(1.1)",
     },
   },
@@ -78,7 +119,7 @@ const useStyles = (theme: Theme) => ({
   buttonsContainer: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "flex-start",
+    alignItems: align,
     gap: "16px",
     width: "100%",
   },
@@ -96,7 +137,7 @@ const useStyles = (theme: Theme) => ({
     textTransform: "none",
     "&:hover": {
       backgroundColor: "transparent",
-      color: theme.palette.primary.main,
+      color: hover,
       "& .MuiSvgIcon-root": {
         transform: "translateX(4px)",
       },
@@ -109,23 +150,31 @@ const useStyles = (theme: Theme) => ({
     width: "100%",
     textAlign: "center",
     color: theme.palette.secondary.main,
-    opacity: 0.7,
+    // 0.7 is too faint on a floor; 0.8 keeps it above 4.5:1.
+    opacity: scene ? 0.8 : 0.7,
   },
-});
+  };
+};
 
 interface FooterProps {
   hideSocialMedia?: boolean;
+  /** A picture to put on top of the footer, for the pages that have one. */
+  scene?: FooterScene;
 }
 
-export function Footer({ hideSocialMedia = false }: FooterProps) {
+export function Footer({ hideSocialMedia = false, scene }: FooterProps) {
   const theme = useTheme();
-  const classes = useStyles(theme);
+  const classes = useStyles(theme, scene);
   const navigate = useNavigate();
 
-  return (
-    <Box sx={{ 
+  const footer = (
+    <Box sx={{
       ...classes.footer,
-      padding: hideSocialMedia ? {
+      padding: scene ? {
+        xs: "8px 32px 32px",
+        sm: "16px 48px 48px",
+        md: "24px 160px 32px",
+      } : hideSocialMedia ? {
         xs: "32px 32px 32px 32px",
         sm: "32px 48px 48px 48px",
         md: "48px 160px 32px",
@@ -212,6 +261,26 @@ export function Footer({ hideSocialMedia = false }: FooterProps) {
           © 2025 Julia Agüero Fraguas. All rights reserved.
         </Typography>
       </Box>
+    </Box>
+  );
+
+  if (!scene) return footer;
+
+  return (
+    <Box component="footer" sx={classes.scene}>
+      <Box sx={classes.picture} aria-hidden>
+        <img
+          src={scene.large}
+          srcSet={`${scene.small} ${scene.width / 2}w, ${scene.large} ${scene.width}w`}
+          sizes="100vw"
+          width={scene.width}
+          height={scene.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </Box>
+      {footer}
     </Box>
   );
 }

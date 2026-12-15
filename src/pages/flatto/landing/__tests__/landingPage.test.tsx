@@ -49,6 +49,16 @@ describe("Flatto landing page", () => {
     expect(eager[0].getAttribute("fetchpriority")).toBe("high");
   });
 
+  it("puts a decorative room on top of the footer, loaded only near the end", () => {
+    const room = page.querySelector(".footer > .footer__room");
+    const picture = room?.querySelector("img");
+
+    expect(room?.getAttribute("aria-hidden")).toBe("true");
+    expect(picture?.getAttribute("alt")).toBe("");
+    expect(picture?.getAttribute("loading")).toBe("lazy");
+    expect(page.querySelector(".footer__floor .footer__links")).not.toBeNull();
+  });
+
   it("offers a prepared email for each phone", () => {
     const links = all<HTMLAnchorElement>('.join__buttons a[href^="mailto:"]');
 

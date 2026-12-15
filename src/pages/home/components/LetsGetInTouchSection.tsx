@@ -21,11 +21,13 @@ const useStyles = (theme: Theme) => ({
     pt: {
       xs: "50px",
       sm: "0px",
+      md: "80px",
     },
+    // More room below than above, so the button doesn't crowd the footer's picture.
     pb: {
       xs: "140px",
       sm: "160px",
-      md: "100px",
+      md: "240px",
     },
     gap: "44px",
     width: "100%",
