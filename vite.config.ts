@@ -1,11 +1,12 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { prerenderLanding } from "./scripts/prerenderLanding";
+import { folderIndexPages } from "./scripts/folderIndexPages";
 
 // https://vite.dev/config/
 export default defineConfig({
   base: "/",
-  plugins: [react(), prerenderLanding()] as any,
+  plugins: [react(), prerenderLanding(), folderIndexPages()] as any,
   build: {
     rollupOptions: {
       input: {
