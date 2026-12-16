@@ -18,7 +18,10 @@
   --m: 1600px;
   position: relative;
   height: 100%;
+  /* Clip, not hide: the swung door reaches far outside the view in 3D, and a hidden overflow
+     can still be scrolled to it, which shifts the whole room up. */
   overflow: hidden;
+  overflow: clip;
   background: #0e0a08;
   perspective-origin: 50% 50%;
 }
@@ -140,6 +143,14 @@
   inset: 0;
   background: linear-gradient(90deg, rgba(214, 226, 248, 0.5), rgba(255, 248, 236, 0.75));
   mix-blend-mode: soft-light;
+}
+
+/* The door's shading changes on every frame of the swing. On their own layers, at the top of the
+   door, these three are only blended over it, and the door itself is not repainted. */
+.office-door__daylight,
+.office-door__falloff,
+.office-door__shade {
+  will-change: opacity;
 }
 
 /* The far side of the door goes deeper into the room, further from the corridor light. */
@@ -489,42 +500,43 @@
   outline-offset: 3px;
 }
 
-/* ---- The room, until it is drawn. ---- */
+/* ---- The room behind the door. ---- */
 
 .office-room {
+  position: relative;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding: 24px;
-  box-sizing: border-box;
-  color: #3d342c;
-  background: linear-gradient(#e9e2d8 0 68%, #c9bcab 68% 100%);
+  overflow: hidden;
+  background: #e9e2d8;
 }
 
-.office-room__title {
-  margin: 0;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 700;
-  text-align: center;
+/* The room in three layers, framed alike (filled, centred, edges trimmed): the picture behind,
+   the live plants and lamp, and the picture in front. The front picture lets the pointer through
+   to the plants and the lamp. */
+.office-room__layer,
+.office-room__live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.office-room__areas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.office-room__layer {
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+  user-select: none;
 }
 
-.office-room__areas li {
-  width: clamp(140px, 24vw, 280px);
-  padding: 40px 0;
-  border: 3px dashed #9b8b77;
-  border-radius: 16px;
-  text-align: center;
+.office-room__layer--hidden {
+  visibility: hidden;
+}
+
+/* Hidden while Rive shows its splash; the still picture of the plants and the lamp stands in. */
+.office-room__live {
+  display: block;
+  opacity: 0;
+}
+
+.office-room__live--shown {
+  opacity: 1;
 }

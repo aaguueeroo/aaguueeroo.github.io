@@ -7,8 +7,8 @@ interface NameplateProps {
 
 /**
  * A solid satin-bronze plate on hidden standoffs, its edges bevelled and polished, the lettering
- * engraved and filled in black. Its brushing catches the lights as upright streaks that slide
- * across it as the door turns. The words are real text.
+ * engraved and filled in black. Its brushing catches the lights as upright streaks. The words
+ * are real text.
  */
 export const Nameplate = ({ frame }: NameplateProps) => (
   <div className="office-plate">

@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import { CSSProperties, RefObject, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Door } from "./components/Door";
-import { RoomPlaceholder } from "./components/RoomPlaceholder";
+import { RiveRoom } from "./components/RiveRoom";
+import { roomAwake } from "./riveRoom";
 import { sceneGeometry } from "./scene";
 import { useDoorFrame } from "./useDoorFrame";
 import { useDoorGesture } from "./useDoorGesture";
@@ -46,6 +47,9 @@ const OfficePage = () => {
   const { progress, open } = useDoorGesture(surfaceRef, reducedMotion);
   const frame = useDoorFrame(progress, geometry, reducedMotion);
   const rattle = useKnocking(surfaceRef, progress, open, reducedMotion);
+  // The room plays only once the door is open; while it swings, the room is a still frame.
+  const [awake, setAwake] = useState(() => roomAwake(false, progress.get()));
+  useMotionValueEvent(progress, "change", (value) => setAwake((was) => roomAwake(was, value)));
 
   const viewStyle = {
     "--m": `${geometry.metre}px`,
@@ -63,7 +67,7 @@ const OfficePage = () => {
       <main className="office" ref={surfaceRef}>
         <div className="office__view" style={viewStyle}>
           <motion.div className="office__room" style={{ scale: frame.roomScale }}>
-            <RoomPlaceholder />
+            <RiveRoom awake={awake} />
           </motion.div>
           <motion.div className="office__glare" style={{ opacity: frame.roomGlare }} />
           <motion.div className="office__scene" style={{ z: frame.stepIn }}>
