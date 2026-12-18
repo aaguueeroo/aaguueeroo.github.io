@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import HomePage from "./pages/home/HomePage";
 import { AboutPage } from "./pages/about/AboutPage";
@@ -13,6 +13,9 @@ import FlattoSupportPage from "./pages/flatto/FlattoSupportPage";
 import FlattoTermsPage from "./pages/flatto/FlattoTermsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { trackPageView } from "./services/analytics";
+
+// Loaded only when visited, so the rest of the site does not pay for it.
+const OfficePage = lazy(() => import("./pages/office/OfficePage"));
 
 // Component to scroll to top on route change and track page views
 const ScrollToTop = () => {
@@ -34,6 +37,14 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route
+          path="/office"
+          element={
+            <Suspense fallback={null}>
+              <OfficePage />
+            </Suspense>
+          }
+        />
         <Route path="/build-your-app" element={<QuotePage />} />
         <Route path="/quote" element={<Navigate to="/build-your-app" replace />} />
         <Route path="/blog" element={<BlogPage />} />
